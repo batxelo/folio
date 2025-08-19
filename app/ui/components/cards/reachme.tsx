@@ -4,8 +4,17 @@ import Image from "next/image"
 
 const ReachMeCard = (props: reachMeProps) => {
     return (
-        <Link href={props.path} target="_blank" aria-label={props.ariaLabel} title={props.title}>
-            <Image priority src={props.src} alt={props.alt} height={32} width={32} />
+        <Link
+            href={props.path}
+            target="_blank"
+            aria-label={props.ariaLabel}
+            title={props.title}>
+            <Image
+                priority
+                src={props.src}
+                alt={props.alt}
+                height={28}
+                width={28} />
         </Link>
     )
 }

@@ -1,7 +1,6 @@
 export type navlinkProps = {
     path: string,
     title: string,
-    isActive: boolean,
 }
 
 export type reachMeProps = {
@@ -10,4 +9,9 @@ export type reachMeProps = {
     alt: string,
     title: string,
     ariaLabel: string,
+}
+
+export type pLinkProps = {
+    title: string,
+    path: string,
 }

@@ -28,8 +28,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <div className="flex px-6 py-12 justify-between">
-          <div className="flex gap-4">
+        {/* <div className="flex mx-auto px-6 py-12 justify-between"> */}
+        <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-16 lg:py-0">
+          <div className="lg:flex lg:justify-between lg:gap-4">
             <Sidebar />
             {children}
           </div>
