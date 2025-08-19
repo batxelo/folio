@@ -1,1 +1,1 @@
-export { default as ReachMeCard } from './reachme'
+export * from './cards/'

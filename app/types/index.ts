@@ -1,1 +1,1 @@
-export * from './nav.types'
+export * from './common.types'

@@ -4,11 +4,11 @@ import Link from "next/link";
 const NavLink = (props: navlinkProps) => {
     return (
         <>
-            <li>
-                <span className='mr-4 h-px w-8'></span>
+            <li className="py-3">
                 <Link
                     href={props.path}
-                    className='text-xs font-bold uppercase'>
+                    className="flex items-center text-xs font-bold uppercase">
+                    <hr className={`mr-4 h-px ${props.isActive ? "w-12" : "w-8"}`} />
                     {props.title}
                 </Link>
             </li>
