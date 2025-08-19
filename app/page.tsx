@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PLink } from "./ui";
+import { PLink, XpCard } from "./ui";
 
 export default function Home() {
   const currentEmployer = process.env.EMPLOYER ?? "Your Employer"
@@ -18,6 +18,15 @@ export default function Home() {
           <p className="mb-4">In my spare time, I'm often having fun with friends or working on side projects,
             or
           </p>
+        </section>
+        <section id="experience">
+          <XpCard
+            title="Junior Developer ~ Lello"
+            body="sdfdafrferfaf rfaggae gfergergea geragergeg grgregagre gregergerag graegregeavaevagaegregvera gaergergrageagreg gergreg gregegaecfrafreafera"
+            path={employerPath}
+            durantion="2022 - Present"
+            techs={['JavaScript', 'TypeScript', 'PHP', 'SwiftUI']}
+          />
         </section>
       </main>
     </div>

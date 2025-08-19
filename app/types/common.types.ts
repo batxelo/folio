@@ -15,3 +15,11 @@ export type pLinkProps = {
     title: string,
     path: string,
 }
+
+export type xpProps = {
+    title: string,
+    path: string,
+    body: string,
+    durantion: string,
+    techs: string[],
+}
