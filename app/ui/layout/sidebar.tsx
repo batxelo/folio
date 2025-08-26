@@ -1,5 +1,5 @@
-import { ReachMeCard, NavLink } from '@/app/ui';
-import { navlinkProps, reachMeProps } from '@/app/types';
+import { SocialMediaCard, NavLink } from '@/app/ui';
+import { navlinkProps, socialMediaProps } from '@/app/types';
 import githubLogo from "@/public/github.svg"
 
 
@@ -8,31 +8,39 @@ const Sidebar = () => {
     const ocupation = process.env.OCUPATION ?? "Your Ocupation"
     const description = process.env.DESCRIPTION ?? "A breif description"
     const githubPath = process.env.GITHUB ?? "#"
+    const email = "mailto:" + process.env.EMAIL
 
     const navlinkList: navlinkProps[] = [
-        { path: '/', title: 'about', },
-        { path: '', title: 'Experience', },
-        { path: '', title: 'Projects', }
+        { path: '#about', title: 'about', },
+        { path: '#experience', title: 'Experience', },
+        { path: '#projects', title: 'Projects', }
     ];
 
-    const reachMeList: reachMeProps[] = [
+    const reachMeList: socialMediaProps[] = [
         {
             path: githubPath,
             src: githubLogo,
             alt: 'github logo',
             title: 'Github',
             ariaLabel: 'Gihub (opens in a new tab)'
+        },
+        {
+            title: 'Email',
+            path: email,
+            src: githubLogo,
+            alt: 'Email',
+            ariaLabel: 'Email',
         }
     ]
 
     return (
-        < header className='flex flex-col sticky py-24 justify-between lg:w-[48%]' >
+        < header className='lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:flex-col lg:py-24 lg:w-[48%] lg:justify-between' >
             <div>
-                <h1 className='text-4xl font-bold'>{name}</h1>
-                <h2 className='mt-3 text-lg font-medium'>{ocupation}</h2>
+                <h1 className='text-4xl font-bold sm:text-5xl'>{name}</h1>
+                <h2 className='mt-3 text-lg font-medium sm:text-xl'>{ocupation}</h2>
 
-                <p className='mt-4'>{description}</p>
-                <nav >
+                <p className='mt-4 max-w-xs'>{description}</p>
+                <nav className='nav hidden lg:block'>
                     <ul className='mt-16 w-max'>
                         {navlinkList.map((item: navlinkProps) => {
                             return (<NavLink key={item.title} path={item.path} title={item.title} />)
@@ -40,14 +48,14 @@ const Sidebar = () => {
                     </ul>
                 </nav>
             </div>
-            <div className='mr-3 mt-12 flex'>
-                <ul>
-                    {reachMeList.map((item: reachMeProps) => {
-                        return (<ReachMeCard key={item.path} path={item.path} src={item.src} alt={item.alt} title={item.title} ariaLabel={item.ariaLabel} />)
-                    })}
-                </ul>
-            </div>
+            <ul className='ml-1 mt-8 items-center flex'
+                aria-label='Social Media'>
+                {reachMeList.map((item: socialMediaProps) => {
+                    return (<SocialMediaCard key={item.path} path={item.path} src={item.src} alt={item.alt} title={item.title} ariaLabel={item.ariaLabel} />)
+                })}
+            </ul>
         </header >
+
     )
 }
 

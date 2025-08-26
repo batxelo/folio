@@ -3,7 +3,7 @@ export type navlinkProps = {
     title: string,
 }
 
-export type reachMeProps = {
+export type socialMediaProps = {
     path: string,
     src: string,
     alt: string,
@@ -14,6 +14,8 @@ export type reachMeProps = {
 export type pLinkProps = {
     title: string,
     path: string,
+    className?: string,
+    newTab?: boolean
 }
 
 export type xpProps = {
@@ -21,5 +23,27 @@ export type xpProps = {
     path: string,
     body: string,
     durantion: string,
-    techs: string[],
+    pastPositions?: string[],
+    techs?: string[],
+}
+
+export type projectProps = {
+    path?: string,
+    title: string,
+    body: string,
+    thumbnail?: string,
+    alt?: string,
+    techs?: string[],
+}
+
+export type projectRowProps = {
+    year: number,
+    title: string,
+    madeAt?: string,
+    builtWih: string[],
+    path: string,
+}
+
+export type techPillProps = {
+    name: string,
 }
