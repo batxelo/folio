@@ -5,8 +5,9 @@ const PLink = (props: pLinkProps) => {
     return <>
         <Link
             href={props.path}
-            target="_blank"
+            target={props.newTab ? "_blank" : "_self"}
             aria-label="(opens in a new tab)"
+            className={props.className}
         >
             <b>{props.title}</b>
         </Link>

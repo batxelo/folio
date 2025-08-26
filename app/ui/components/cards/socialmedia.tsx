@@ -1,8 +1,8 @@
-import { reachMeProps } from "@/app/types"
+import { socialMediaProps } from "@/app/types"
 import Link from "next/link"
 import Image from "next/image"
 
-const ReachMeCard = (props: reachMeProps) => {
+const SocialMediaCard = (props: socialMediaProps) => {
     return (
         <Link
             href={props.path}
@@ -19,4 +19,4 @@ const ReachMeCard = (props: reachMeProps) => {
     )
 }
 
-export default ReachMeCard
+export default SocialMediaCard
