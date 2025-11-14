@@ -53,13 +53,13 @@ export default function Home() {
 
       <main className="pt-24 lg:w-[52%] lg:py-24">
         <section id="about" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
-          <p className="mb-4">I'm passionate about putting together systems, no matter the size.
-            I'm more comfortable working with backend development and data analysis.
+          <p className="mb-4">I&apos;m passionate about putting together systems, no matter the size.
+            I&apos;m more comfortable working with backend development and data analysis.
           </p>
-          <p className="mb-4">At the moment, I'm a Junior Software Dev at <PLink title={currentEmployer} path={employerPath} newTab={true} />,
+          <p className="mb-4">At the moment, I&apos;m a Junior Software Dev at <PLink title={currentEmployer} path={employerPath} newTab={true} />,
             Contributing in the development and maintenance of 2 IOS apps and a Web App.
           </p>
-          <p className="mb-4">In my spare time, I'm often playing sports, working on side projects or trying to learn something new.
+          <p className="mb-4">In my spare time, I&apos;m often playing sports, working on side projects or trying to learn something new.
           </p>
         </section>
         <section id="experience" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
@@ -111,7 +111,7 @@ export default function Home() {
           </div>
         </section>
         <footer>
-          <p>somethiing.something & my boss inspired me to do it.</p>
+          <p>something.something & my boss inspired me to do it.</p>
           <p>made it using <PLink title="VS CODE" path="https://code.visualstudio.com" newTab={true} /> | <PLink title="Next.js" path="https://nextjs.org" newTab={true} /></p>
           <p><PLink title="why would you want to use this?" path="https://github.com/mbstxs/folio" newTab={true} /></p>
         </footer>
