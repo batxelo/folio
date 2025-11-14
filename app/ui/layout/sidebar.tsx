@@ -1,14 +1,57 @@
+"use client"
+
 import { SocialMediaCard, NavLink } from '@/app/ui';
 import { navlinkProps, socialMediaProps } from '@/app/types';
 import githubLogo from "@/public/github.svg"
+import { useEffect, useState } from 'react';
 
 
 const Sidebar = () => {
-    const name = process.env.NAME ?? "Your Name"
-    const ocupation = process.env.OCUPATION ?? "Your Ocupation"
-    const description = process.env.DESCRIPTION ?? "A breif description"
-    const githubPath = process.env.GITHUB ?? "#"
-    const email = "mailto:" + process.env.EMAIL
+    const githubPath = "https://github.com/mbstxs"
+    const email = "mailto:" + "marcelo.atkins@gmail.com"
+
+
+    const [active, setActive] = useState("");
+
+
+
+
+
+    useEffect(() => {
+        //     const handleHashChange = () => {
+        //         setActive(window.location.hash);
+        //     };
+
+        //     handleHashChange();
+
+        //     window.addEventListener("hashchange", handleHashChange);
+        //     return () => window.removeEventListener("hashchange", handleHashChange);
+
+        const sections = document.querySelectorAll("section[id]");
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute("id");
+                        if (id) {
+                            setActive("#" + id);
+                        }
+                    }
+                });
+            },
+            {
+                rootMargin: "-40% 0px -40% 0px", // triggers near middle
+                threshold: 0,
+            }
+        );
+
+        sections.forEach((section) => observer.observe(section));
+
+        return () => observer.disconnect();
+
+
+    }, []);
+
 
     const navlinkList: navlinkProps[] = [
         { path: '#about', title: 'about', },
@@ -36,14 +79,14 @@ const Sidebar = () => {
     return (
         < header className='lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:flex-col lg:py-24 lg:w-[48%] lg:justify-between' >
             <div>
-                <h1 className='text-4xl font-bold sm:text-5xl'>{name}</h1>
-                <h2 className='mt-3 text-lg font-medium sm:text-xl'>{ocupation}</h2>
+                <h1 className='text-4xl font-bold sm:text-5xl'>Marcelo Bastos</h1>
+                <h2 className='mt-3 text-lg font-medium sm:text-xl'>Software Developer & Data Scientist</h2>
 
-                <p className='mt-4 max-w-xs'>{description}</p>
+                <p className='mt-4 max-w-xs'>Sometimes I code, sometimes I look for a needle in a field of haystacks.</p>
                 <nav className='nav hidden lg:block'>
                     <ul className='mt-16 w-max'>
                         {navlinkList.map((item: navlinkProps) => {
-                            return (<NavLink key={item.title} path={item.path} title={item.title} />)
+                            return (<NavLink key={item.title} path={item.path} title={item.title} activePath={active} setActive={setActive} />)
                         })}
                     </ul>
                 </nav>

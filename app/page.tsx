@@ -2,8 +2,8 @@ import { PLink, ProjectCard, Sidebar, XpCard } from "@/app/ui";
 import { projectProps, xpProps } from "@/app/types";
 
 export default function Home() {
-  const currentEmployer = process.env.EMPLOYER ?? "Your Employer"
-  const employerPath = process.env.EMPLOYERPATH ?? "#"
+  const currentEmployer = "Webtech_"
+  const employerPath = "https://Webtech.ao"
   const xpList: xpProps[] = [
     {
       title: "Junior Developer ·> Webtech_",
@@ -53,14 +53,13 @@ export default function Home() {
 
       <main className="pt-24 lg:w-[52%] lg:py-24">
         <section id="about" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
-          <p className="mb-4">I'm a dev passionate about putting together innovative and disrupting systems,
-            I really like to work with backend development and analise data.
+          <p className="mb-4">I'm passionate about putting together systems, no matter the size.
+            I'm more comfortable working with backend development and data analysis.
           </p>
           <p className="mb-4">At the moment, I'm a Junior Software Dev at <PLink title={currentEmployer} path={employerPath} newTab={true} />,
             Contributing in the development and maintenance of 2 IOS apps and a Web App.
           </p>
-          <p className="mb-4">In my spare time, I'm often having fun with friends or working on side projects,
-            or
+          <p className="mb-4">In my spare time, I'm often playing sports, working on side projects or trying to learn something new.
           </p>
         </section>
         <section id="experience" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
