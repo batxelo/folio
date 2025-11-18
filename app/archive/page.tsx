@@ -1,5 +1,10 @@
 import { projectRowProps } from "../types";
 import { PLink, ProjectRow } from "../ui";
+import { Metadata } from "next"
+
+export const metadata: Metadata = {
+    title: "Archive"
+}
 
 const ArchivePage = () => {
     const name = process.env.NAME ?? ""

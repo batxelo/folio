@@ -13,8 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Marcelo Bastos",
-  description: "My Porfolio",
+  title: {
+    default: "Marcelo Bastos",
+    template: "%s - Marcelo Bastos"
+  },
+  description: "Porfolio",
 };
 
 export default function RootLayout({
