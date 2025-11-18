@@ -18,15 +18,6 @@ const Sidebar = () => {
 
 
     useEffect(() => {
-        //     const handleHashChange = () => {
-        //         setActive(window.location.hash);
-        //     };
-
-        //     handleHashChange();
-
-        //     window.addEventListener("hashchange", handleHashChange);
-        //     return () => window.removeEventListener("hashchange", handleHashChange);
-
         const sections = document.querySelectorAll("section[id]");
         const observer = new IntersectionObserver(
             (entries) => {
