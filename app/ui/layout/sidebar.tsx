@@ -8,7 +8,8 @@ import { useEffect, useState } from 'react';
 
 const Sidebar = () => {
     const githubPath = "https://github.com/mbstxs"
-    const email = "mailto:" + "marcelo.atkins@gmail.com"
+    const kagglePath = "https://www.kaggle.com/mbstxs"
+    const email = "mailto:" + "spinets.adjunct03@icloud.com"
 
 
     const [active, setActive] = useState("");
@@ -57,6 +58,13 @@ const Sidebar = () => {
             alt: 'github logo',
             title: 'Github',
             ariaLabel: 'Gihub (opens in a new tab)'
+        },
+        {
+            path: kagglePath,
+            src: githubLogo,
+            alt: 'kaggle logo',
+            title: 'Kaggle',
+            ariaLabel: 'Kaggle (opens in a new tab)',
         },
         {
             title: 'Email',
