@@ -6,18 +6,24 @@ export default function Home() {
   const employerPath = "https://Webtech.ao"
   const xpList: xpProps[] = [
     {
+      title: "Data Analist ·> Centro Infantil Progredir",
+      body: "sdfdafrferfaf rfaggae gfergergea geragergeg grgregagre gregergerag graegregeavaevagaegregvera gaergergrageagreg gergreg gregegaecfrafreafera",
+      path: "https://centroprogredir.com",
+      durantion: "2025 - Present",
+    },
+    {
       title: "Junior Developer ·> Webtech_",
       body: "sdfdafrferfaf rfaggae gfergergea geragergeg grgregagre gregergerag graegregeavaevagaegregvera gaergergrageagreg gergreg gregegaecfrafreafera",
       path: employerPath,
       durantion: "2022 - Present",
       techs: ['JavaScript', 'TypeScript', 'PHP', 'SwiftUI'],
     },
-    {
-      title: "IT Support ·> Centro Infantil Progredir",
-      body: "sdfdafrferfaf rfaggae gfergergea geragergeg grgregagre gregergerag graegregeavaevagaegregvera gaergergrageagreg gergreg gregegaecfrafreafera",
-      path: "https://centroprogredir.com",
-      durantion: "2022 - Present",
-    },
+    // {
+    //   title: "IT Support ·> Centro Infantil Progredir",
+    //   body: "sdfdafrferfaf rfaggae gfergergea geragergeg grgregagre gregergerag graegregeavaevagaegregvera gaergergrageagreg gergreg gregegaecfrafreafera",
+    //   path: "https://centroprogredir.com",
+    //   durantion: "2022 - 2025",
+    // },
   ]
   const projectsList: projectProps[] = [
     {
@@ -25,10 +31,16 @@ export default function Home() {
       body: "CRM Web App focused on Associations",
       techs: ["Next.js", "TypeScript", "C#"]
     },
+    // {
+    //   title: "Gaminho",
+    //   body: "A web companion of a fun game, built to practice the fundamentals of website building",
+    //   techs: ["JavaScript", "CSS", "HTML"]
+    // },
     {
-      title: "Gaminho",
-      body: "A web companion of a fun game, built to practice the fundamentals of website building",
-      techs: ["JavaScript", "CSS", "HTML"]
+      title: "Centro infantil Progredir",
+      body: "",
+      techs: ["Next,js", "TypeScript"],
+      path: "https://centroprogredir.com"
     },
     {
       title: "Personal Website",
