@@ -24,7 +24,7 @@ export type xpProps = {
     title: string,
     path: string,
     body: string,
-    durantion: string,
+    duration: string,
     pastPositions?: string[],
     techs?: string[],
 }

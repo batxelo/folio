@@ -9,13 +9,13 @@ export default function Home() {
       title: "Data Analist ·> Centro Infantil Progredir",
       body: "sdfdafrferfaf rfaggae gfergergea geragergeg grgregagre gregergerag graegregeavaevagaegregvera gaergergrageagreg gergreg gregegaecfrafreafera",
       path: "https://centroprogredir.com",
-      durantion: "2025 - Present",
+      duration: "2025 - Present",
     },
     {
       title: "Junior Developer ·> Webtech_",
       body: "sdfdafrferfaf rfaggae gfergergea geragergeg grgregagre gregergerag graegregeavaevagaegregvera gaergergrageagreg gergreg gregegaecfrafreafera",
       path: employerPath,
-      durantion: "2022 - Present",
+      duration: "2022 - Present",
       techs: ['JavaScript', 'TypeScript', 'PHP', 'SwiftUI'],
     },
     // {
@@ -31,8 +31,9 @@ export default function Home() {
       body: "CRM Web App focused on Associations",
       techs: ["Next.js", "TypeScript", "C#"]
     },
+    // {condomini}
     // {
-    //   title: "Gaminho",
+    //   title: "Gaminho Chamaleon - PT/EN",
     //   body: "A web companion of a fun game, built to practice the fundamentals of website building",
     //   techs: ["JavaScript", "CSS", "HTML"]
     // },
@@ -82,7 +83,7 @@ export default function Home() {
                   title={item.title}
                   body={item.body}
                   path={item.path}
-                  durantion={item.durantion}
+                  duration={item.duration}
                   techs={item.techs}
                 />
               )
