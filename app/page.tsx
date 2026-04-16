@@ -40,7 +40,7 @@ export default function Home() {
     {
       title: "Centro infantil Progredir",
       body: "",
-      techs: ["Next,js", "TypeScript"],
+      techs: ["Next.js", "TypeScript"],
       path: "https://centroprogredir.com"
     },
     {
