@@ -94,7 +94,7 @@ export default function Home() {
               className="hover:underline underline-offset-6"
               title="View Résumé"
               path="/resume.pdf"
-              newTab={false} />
+              newTab={true} />
           </div>
         </section>
         <section id="projects" className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24">
