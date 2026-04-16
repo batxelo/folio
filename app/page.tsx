@@ -93,7 +93,7 @@ export default function Home() {
             <PLink
               className="hover:underline underline-offset-6"
               title="View Résumé"
-              path="/"
+              path="/resume.pdf"
               newTab={false} />
           </div>
         </section>
