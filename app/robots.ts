@@ -6,9 +6,10 @@ const robots = (): MetadataRoute.Robots => {
             {
                 userAgent: "*",
                 allow: "/",
-                disallow: ["/archive"],
+                disallow: ["/resume.pdf", "/admin", "/contact"],
             }
-        ]
+        ],
+        sitemap: 'https://m-bastos.com/sitemap.xml'
     }
 }
 
