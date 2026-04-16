@@ -3,6 +3,8 @@
 import { SocialMediaCard, NavLink } from '@/app/ui';
 import { navlinkProps, socialMediaProps } from '@/app/types';
 import githubLogo from "@/public/github.svg"
+import kaggleLogo from "@/public/kaggle.svg"
+import mailLogo from "@/public/mail.svg"
 import { useEffect, useState } from 'react';
 
 
@@ -61,7 +63,7 @@ const Sidebar = () => {
         },
         {
             path: kagglePath,
-            src: githubLogo,
+            src: kaggleLogo,
             alt: 'kaggle logo',
             title: 'Kaggle',
             ariaLabel: 'Kaggle (opens in a new tab)',
@@ -69,7 +71,7 @@ const Sidebar = () => {
         {
             title: 'Email',
             path: email,
-            src: githubLogo,
+            src: mailLogo,
             alt: 'Email',
             ariaLabel: 'Email',
         }
