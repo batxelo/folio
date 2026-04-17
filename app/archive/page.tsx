@@ -1,4 +1,4 @@
-import { projectRowProps } from "../types";
+import Projects from "../data/projects";
 import { PLink, ProjectRow } from "../ui";
 import { Metadata } from "next"
 
@@ -13,15 +13,6 @@ export const metadata: Metadata = {
 const ArchivePage = () => {
     const name = process.env.NAME ?? ""
 
-    const projectList: projectRowProps[] = [
-        {
-            year: 2022,
-            title: "SWEG - IOS",
-            madeAt: "Webtech_",
-            builtWih: ["SwiftUI"],
-            path: ""
-        },
-    ]
     return (<>
         <div className="lg:pt-24">
             <PLink
@@ -41,14 +32,14 @@ const ArchivePage = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {projectList.map((item) => {
+                    {Projects.map((item) => {
                         return (
                             <ProjectRow
                                 key={item.title}
                                 year={item.year}
                                 title={item.title}
                                 madeAt={item.madeAt}
-                                builtWih={item.builtWih}
+                                builtWith={item.builtWith}
                                 path={item.path}
                             />)
                     })}
