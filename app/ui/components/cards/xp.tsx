@@ -9,7 +9,7 @@ const XpCard = (props: xpProps) => {
                 href={props.path}
                 target="_blank"
             >
-                <p className="uppercase [writing-mode:sideways-lr] text-end pt-1">{props.durantion}</p>
+                <p className="uppercase [writing-mode:sideways-lr] text-end pt-1">{props.duration}</p>
                 <div className="flex flex-col gap-4">
                     <b>{props.title}</b>
                     {props.pastPositions && props.pastPositions.map((item) => {
