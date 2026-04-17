@@ -3,7 +3,6 @@
 import { SocialMediaCard, NavLink } from '@/app/ui';
 import githubLogo from "@/public/github.svg"
 import kaggleLogo from "@/public/kaggle.svg"
-import mailLogo from "@/public/mail.svg"
 import { useEffect, useState } from 'react';
 import { navlinkProps } from '../navlink/navlink.types';
 import { socialMediaProps } from '../../components/cards/socialMedia/socialmedia.types';

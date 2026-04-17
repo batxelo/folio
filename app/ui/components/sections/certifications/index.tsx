@@ -8,6 +8,7 @@ const CertificationsSection = () => {
             <ul className='list-style-none'>
                 {Certifications.map((item) => {
                     return <CertificationCard
+                        key={item.title}
                         title={item.title}
                         instituition={item.instituition}
                         path={item.path}
