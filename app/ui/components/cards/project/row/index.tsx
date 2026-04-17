@@ -1,22 +1,24 @@
-import { projectRowProps } from "@/app/types"
-import TechPill from "../techpill"
+import { FC } from "react"
+import { projectProps } from "../project.types"
+import TechPill from "@/app/ui/components/techpill"
+import Link from "next/link"
 
-const ProjectRow = (props: projectRowProps) => {
+const ProjectRow: FC<projectProps> = ({ year, title, madeAt, builtWith, path, pathTitle }) => {
     return <>
         <tr className="last:border-none">
             <td className="py-4 pr-4 align-top ">
-                <div>{props.year}</div>
+                <div>{year}</div>
             </td>
             <td className="py-4 pr-4 align-top font-semibold">
-                <div>{props.title}</div>
+                <div>{title}</div>
             </td>
             <td className="py-4 pr-4 align-top">
-                <div>{props.madeAt}</div>
+                <div>{madeAt}</div>
             </td>
             <td className="py-4 pr-4 align-top">
                 <div>
                     <ul className="flex flex-wrap">
-                        {props.builtWih.map((item) => {
+                        {builtWith.map((item) => {
                             return (
                                 <li className="my-1 mr-1.5" key={item}>
                                     <TechPill name={item} />
@@ -27,7 +29,7 @@ const ProjectRow = (props: projectRowProps) => {
                 </div>
             </td>
             <td>
-                <div>{props.path}</div>
+                <Link href={path ?? ""}>{pathTitle}</Link>
             </td>
         </tr>
     </>

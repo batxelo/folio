@@ -1,4 +1,4 @@
-export { default as SocialMediaCard } from './socialmedia'
-export { default as XpCard } from './xp'
+export { default as SocialMediaCard } from './socialMedia'
+export { default as XpCard } from './experience'
 export { default as ProjectCard } from './project'
-export { default as ProjectRow } from './projectrow'
+export { default as ProjectRow } from './project/row'

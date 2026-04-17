@@ -1,24 +1,19 @@
 "use client"
 
 import { SocialMediaCard, NavLink } from '@/app/ui';
-import { navlinkProps, socialMediaProps } from '@/app/types';
 import githubLogo from "@/public/github.svg"
 import kaggleLogo from "@/public/kaggle.svg"
 import mailLogo from "@/public/mail.svg"
 import { useEffect, useState } from 'react';
+import { navlinkProps } from '../navlink/navlink.types';
+import { socialMediaProps } from '../../components/cards/socialMedia/socialmedia.types';
 
 
 const Sidebar = () => {
     const githubPath = "https://github.com/mbstxs"
     const kagglePath = "https://www.kaggle.com/mbstxs"
-    const email = "mailto:" + "spinets.adjunct03@icloud.com"
-
 
     const [active, setActive] = useState("");
-
-
-
-
 
     useEffect(() => {
         const sections = document.querySelectorAll("section[id]");
@@ -48,9 +43,12 @@ const Sidebar = () => {
 
 
     const navlinkList: navlinkProps[] = [
-        { path: '#about', title: 'about', },
+        { path: '#about', title: 'About', },
         { path: '#experience', title: 'Experience', },
-        { path: '#projects', title: 'Projects', }
+        { path: '#projects', title: 'Projects', },
+        // { path: '#certifications', title: 'Certifications'},
+        // { path: '#education', title: 'Education'},
+        // { path: '/contact', title: 'Contact'}
     ];
 
     const reachMeList: socialMediaProps[] = [
@@ -68,22 +66,15 @@ const Sidebar = () => {
             title: 'Kaggle',
             ariaLabel: 'Kaggle (opens in a new tab)',
         },
-        {
-            title: 'Email',
-            path: email,
-            src: mailLogo,
-            alt: 'Email',
-            ariaLabel: 'Email',
-        }
     ]
 
     return (
         < header className='lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:flex-col lg:py-24 lg:w-[48%] lg:justify-between' >
             <div>
                 <h1 className='text-4xl font-bold sm:text-5xl'>Marcelo Bastos</h1>
-                <h2 className='mt-3 text-lg font-medium sm:text-xl'>Software Developer & Data Scientist</h2>
+                <h2 className='mt-3 text-lg font-medium sm:text-xl'>Developer & Data Scientist</h2>
 
-                <p className='mt-4 max-w-xs'>Sometimes I code, sometimes I look for a needle in a field of haystacks.</p>
+                <p className='mt-4 max-w-xs'>Sometimes I code, sometimes I look for a needle in a field of haystacks and where it might be placed later.</p>
                 <nav className='nav hidden lg:block'>
                     <ul className='mt-16 w-max'>
                         {navlinkList.map((item: navlinkProps) => {
@@ -92,7 +83,7 @@ const Sidebar = () => {
                     </ul>
                 </nav>
             </div>
-            <ul className='ml-1 mt-8 items-center flex'
+            <ul className='ml-1 mt-8 items-center flex fill-(--accent)'
                 aria-label='Social Media'>
                 {reachMeList.map((item: socialMediaProps) => {
                     return (<SocialMediaCard key={item.path} path={item.path} src={item.src} alt={item.alt} title={item.title} ariaLabel={item.ariaLabel} />)

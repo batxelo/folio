@@ -1,24 +1,25 @@
-import { projectProps } from "@/app/types";
+import { projectProps } from "./project.types";
 import Link from "next/link";
 import Image from "next/image";
-import TechPill from "../techpill";
+import TechPill from "../../techpill";
+import { FC } from "react";
 
-const ProjectCard = (props: projectProps) => {
+const ProjectCard: FC<projectProps> = ({ path, thumbnail, alt, title, body, builtWith }) => {
     return (
         <li className="mb-12 rounded-md hover:bg-(--accent-muted) p-4">
             <Link
                 className="flex gap-12"
-                href={props.path ?? ""}
+                href={path ?? ""}
                 target="_blank"
             >
-                {props.thumbnail &&
-                    <Image src={props.thumbnail} alt={props.alt ?? ""} />
+                {thumbnail &&
+                    <Image src={thumbnail} alt={alt ?? ""} />
                 }
                 <div className="flex flex-col gap-4">
-                    <b>{props.title}</b>
-                    <p>{props.body}</p>
+                    <b>{title}</b>
+                    <p>{body}</p>
                     <div className="flex gap-3">
-                        {props.techs?.map((item) => {
+                        {builtWith?.map((item) => {
                             return (
                                 <TechPill key={item} name={item} />
                             )
