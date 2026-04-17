@@ -1,0 +1,5 @@
+export { default as CertificationsSection } from "./certifications"
+export { default as ProjectsSection } from "./projects"
+export { default as ExperienceSection } from "./experience"
+export { default as AboutSection } from "./about"
+export { default as EducationSection } from "./education"

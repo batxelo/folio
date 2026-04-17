@@ -21,7 +21,7 @@ const ProjectCard: FC<projectProps> = ({ path, thumbnail, alt, title, body, buil
                     <div className="flex gap-3">
                         {builtWith?.map((item) => {
                             return (
-                                <TechPill key={item} name={item} />
+                                <TechPill key={item} title={item} />
                             )
                         })}
                     </div>

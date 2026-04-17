@@ -21,7 +21,7 @@ const ProjectRow: FC<projectProps> = ({ year, title, madeAt, builtWith, path, pa
                         {builtWith.map((item) => {
                             return (
                                 <li className="my-1 mr-1.5" key={item}>
-                                    <TechPill name={item} />
+                                    <TechPill title={item} />
                                 </li>
                             )
                         })}

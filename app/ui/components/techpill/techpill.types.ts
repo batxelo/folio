@@ -1,3 +1,3 @@
 export interface techPillProps {
-    name: string,
+    title: string,
 }
