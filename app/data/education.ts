@@ -2,7 +2,7 @@ import { educationProps } from "../ui/components/cards/education/education.types
 
 const edcuation: educationProps[] = [
     {
-        title: "IT Engineer",
+        title: "Computer Engineer",
         instituiton: "ISPTEC",
         conclusionYear: "2027"
     },
