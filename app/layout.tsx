@@ -14,13 +14,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Marcelo Bastos - Software Developer & Data Scientist",
+    default: "Marcelo Bastos | Portfolio",
     template: "%s - Marcelo Bastos"
   },
-  description: "Porfolio of Marcelo Bastos, Software Developer and Data Scientis, based in Angola.",
+  description: "Porfolio of Marcelo Bastos, Developer and Data Scientis, based in Angola.",
   openGraph: {
     title: "Marcelo Bastos",
-    description: "Software Developer & Data Scientist",
+    description: "Developer & Data Scientist",
     url: "https://m-bastos.com",
     siteName: "Marcelo Bastos",
     images: [{ url: "/og-image.pgn", width: 1200, height: 630 }],
