@@ -5,7 +5,7 @@ import TechPill from "../techpill";
 
 const ProjectCard = (props: projectProps) => {
     return (
-        <li className="mb-12 rounded-md hover:bg-[#ffffff08] p-4">
+        <li className="mb-12 rounded-md hover:bg-(--accent-muted) p-4">
             <Link
                 className="flex gap-12"
                 href={props.path ?? ""}
