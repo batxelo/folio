@@ -18,13 +18,13 @@ export const metadata: Metadata = {
     default: "Marcelo Bastos | Portfolio",
     template: "%s - Marcelo Bastos"
   },
-  description: "Porfolio of Marcelo Bastos, Developer and Data Scientis, based in Angola.",
+  description: "Portfolio of Marcelo Bastos, Developer and Data Scientist, based in Angola.",
   openGraph: {
     title: "Marcelo Bastos",
     description: "Developer & Data Scientist",
     url: "https://m-bastos.com",
     siteName: "Marcelo Bastos",
-    images: [{ url: "/og-image.pgn", width: 1200, height: 630 }],
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
     locale: "en_US",
     type: "website",
   },
