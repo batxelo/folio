@@ -27,7 +27,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. Visitor scrolling the home page sees an Education section between other content sections
   2. Each education entry renders with the correct card component showing institution, degree, and dates
   3. The education data from `app/data/education.ts` is the source of what appears on screen
-**Plans**: TBD
+**Plans**: 1 plan
+Plans:
+- [ ] 01-01-PLAN.md — Implement EducationCard + EducationSection and render the section on the home page (walking skeleton)
 **UI hint**: yes
 
 ### Phase 2: Skills
@@ -63,6 +65,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Education | 0/TBD | Not started | - |
+| 1. Education | 0/1 | Not started | - |
 | 2. Skills | 0/TBD | Not started | - |
 | 3. Contact | 0/TBD | Not started | - |
