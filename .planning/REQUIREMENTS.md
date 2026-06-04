@@ -13,8 +13,8 @@
 
 ### Skills Section
 
-- [ ] **SKILLS-01**: Home page displays a Skills section with skills grouped by category as pills
-- [ ] **SKILLS-02**: Skills data is defined in `app/data/skills.ts` with sensible defaults derived from the existing project/experience stack
+- [x] **SKILLS-01**: Home page displays a Skills section with skills grouped by category as pills
+- [x] **SKILLS-02**: Skills data is defined in `app/data/skills.ts` with sensible defaults derived from the existing project/experience stack
 
 ### Education Section
 
@@ -47,8 +47,8 @@
 |-------------|-------|--------|
 | EDU-01 | Phase 1 | Complete |
 | EDU-02 | Phase 1 | Complete |
-| SKILLS-01 | Phase 2 | Pending |
-| SKILLS-02 | Phase 2 | Pending |
+| SKILLS-01 | Phase 2 | Complete |
+| SKILLS-02 | Phase 2 | Complete |
 | CONTACT-01 | Phase 3 | Pending |
 | CONTACT-02 | Phase 3 | Pending |
 | CONTACT-03 | Phase 3 | Pending |

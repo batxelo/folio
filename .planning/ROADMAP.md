@@ -14,7 +14,7 @@ Three focused phases add the remaining portfolio sections and contact capability
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Education** - Wire up the existing education data and card component into a visible section (completed 2026-06-04)
-- [ ] **Phase 2: Skills** - Create skills data and build the SkillsSection component with category groupings
+- [x] **Phase 2: Skills** - Create skills data and build the SkillsSection component with category groupings (completed 2026-06-04)
 - [ ] **Phase 3: Contact** - Build the contact form UI and server-side email delivery via Resend
 
 ## Phase Details
@@ -54,7 +54,7 @@ Plans:
 **Plans**: 1 plan
 Plans:
 
-- [ ] 02-01-PLAN.md — Add skillCategoryProps type + skills data, build SkillCategory and SkillsSection, wire barrels and render on the home page
+- [x] 02-01-PLAN.md — Add skillCategoryProps type + skills data, build SkillCategory and SkillsSection, wire barrels and render on the home page
 
 **UI hint**: yes
 
@@ -82,5 +82,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Education | 1/1 | Complete    | 2026-06-04 |
-| 2. Skills | 0/1 | Planned     | - |
+| 2. Skills | 1/1 | Complete   | 2026-06-04 |
 | 3. Contact | 0/TBD | Not started | - |

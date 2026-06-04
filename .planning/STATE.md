@@ -4,14 +4,14 @@ milestone: v1.0
 milestone_name: milestone
 status: executing
 stopped_at: Phase 2 UI-SPEC approved
-last_updated: "2026-06-04T18:18:30.251Z"
-last_activity: 2026-06-04
+last_updated: "2026-06-04T20:27:12.150Z"
+last_activity: 2026-06-04 -- Phase 02 execution started
 progress:
   total_phases: 3
-  completed_phases: 1
-  total_plans: 1
-  completed_plans: 1
-  percent: 33
+  completed_phases: 2
+  total_plans: 2
+  completed_plans: 2
+  percent: 67
 ---
 
 # Project State
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-04)
 
 **Core value:** A visitor can quickly understand who Marcelo is, what he's built, and how to reach him.
-**Current focus:** Phase 01 — education
+**Current focus:** Phase 02 — skills
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
-Status: Executing Phase 01
-Last activity: 2026-06-04
+Phase: 02 (skills) — EXECUTING
+Plan: 1 of 1
+Status: Executing Phase 02
+Last activity: 2026-06-04 -- Phase 02 execution started
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -80,6 +80,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-04T18:18:30.247Z
+Last session: 2026-06-04T20:27:12.146Z
 Stopped at: Phase 2 UI-SPEC approved
 Resume file: .planning/phases/02-skills/02-UI-SPEC.md
