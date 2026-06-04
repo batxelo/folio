@@ -1,5 +1,5 @@
 import { AboutSection, Footer, Sidebar, } from "@/app/ui";
-import { EducationSection, CertificationsSection, ProjectsSection, ExperienceSection } from "./ui";
+import { EducationSection, CertificationsSection, ProjectsSection, ExperienceSection, SkillsSection } from "./ui";
 
 export default function Home() {
 
@@ -12,6 +12,7 @@ export default function Home() {
         <AboutSection />
         <ExperienceSection />
         {/* <CertificationsSection /> */}
+        <SkillsSection />
         <ProjectsSection />
         <EducationSection />
         <Footer />
