@@ -51,7 +51,11 @@ Plans:
   3. Each skill within a category renders as a pill using the existing skill pill component
   4. Skills data in `app/data/skills.ts` reflects the tech stack visible across projects and experience
 
-**Plans**: TBD
+**Plans**: 1 plan
+Plans:
+
+- [ ] 02-01-PLAN.md — Add skillCategoryProps type + skills data, build SkillCategory and SkillsSection, wire barrels and render on the home page
+
 **UI hint**: yes
 
 ### Phase 3: Contact
@@ -78,5 +82,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Education | 1/1 | Complete    | 2026-06-04 |
-| 2. Skills | 0/TBD | Not started | - |
+| 2. Skills | 0/1 | Not started | - |
 | 3. Contact | 0/TBD | Not started | - |
