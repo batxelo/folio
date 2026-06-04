@@ -18,8 +18,8 @@
 
 ### Education Section
 
-- [ ] **EDU-01**: Education section is fully implemented using the existing `education.ts` data and education card component
-- [ ] **EDU-02**: Education section is visible on the home page (uncommented in `page.tsx`)
+- [x] **EDU-01**: Education section is fully implemented using the existing `education.ts` data and education card component
+- [x] **EDU-02**: Education section is visible on the home page (uncommented in `page.tsx`)
 
 ## v2 Requirements
 
@@ -45,8 +45,8 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| EDU-01 | Phase 1 | Pending |
-| EDU-02 | Phase 1 | Pending |
+| EDU-01 | Phase 1 | Complete |
+| EDU-02 | Phase 1 | Complete |
 | SKILLS-01 | Phase 2 | Pending |
 | SKILLS-02 | Phase 2 | Pending |
 | CONTACT-01 | Phase 3 | Pending |
@@ -54,6 +54,7 @@
 | CONTACT-03 | Phase 3 | Pending |
 
 **Coverage:**
+
 - v1 requirements: 7 total
 - Mapped to phases: 7
 - Unmapped: 0 ✓
