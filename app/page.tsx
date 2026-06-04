@@ -13,7 +13,7 @@ export default function Home() {
         <ExperienceSection />
         {/* <CertificationsSection /> */}
         <ProjectsSection />
-        {/* <EducationSection /> */}
+        <EducationSection />
         <Footer />
       </main>
     </div>
