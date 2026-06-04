@@ -45,19 +45,19 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CONTACT-01 | — | Pending |
-| CONTACT-02 | — | Pending |
-| CONTACT-03 | — | Pending |
-| SKILLS-01 | — | Pending |
-| SKILLS-02 | — | Pending |
-| EDU-01 | — | Pending |
-| EDU-02 | — | Pending |
+| EDU-01 | Phase 1 | Pending |
+| EDU-02 | Phase 1 | Pending |
+| SKILLS-01 | Phase 2 | Pending |
+| SKILLS-02 | Phase 2 | Pending |
+| CONTACT-01 | Phase 3 | Pending |
+| CONTACT-02 | Phase 3 | Pending |
+| CONTACT-03 | Phase 3 | Pending |
 
 **Coverage:**
 - v1 requirements: 7 total
-- Mapped to phases: 0
-- Unmapped: 7 ⚠️ (updated after roadmap creation)
+- Mapped to phases: 7
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-06-04*
-*Last updated: 2026-06-04 after initial definition*
+*Last updated: 2026-06-04 after roadmap creation*
