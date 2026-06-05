@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { skillCategoryProps } from '@/app/ui/components/skill/skill.types'
+import type { skillCategoryProps } from './skillcategory.types'
 import Skill from '@/app/ui/components/skill'
 
 const SkillCategory: FC<skillCategoryProps> = ({ category, skills }) => {

@@ -1,4 +1,4 @@
-import { skillCategoryProps } from '../ui/components/skill/skill.types'
+import type { skillCategoryProps } from '@/app/ui/components/skillcategory/skillcategory.types'
 
 const Skills: skillCategoryProps[] = [
     {
