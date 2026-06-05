@@ -1,5 +1,7 @@
-import { AboutSection, Footer, Sidebar, } from "@/app/ui";
-import { EducationSection, CertificationsSection, ProjectsSection, ExperienceSection, SkillsSection } from "./ui";
+import {
+    AboutSection, CertificationsSection, EducationSection,
+    ExperienceSection, Footer, ProjectsSection, Sidebar, SkillsSection,
+} from "@/app/ui";
 
 export default function Home() {
 
