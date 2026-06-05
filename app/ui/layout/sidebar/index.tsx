@@ -44,6 +44,7 @@ const Sidebar = () => {
     const navlinkList: navlinkProps[] = [
         { path: '#about', title: 'About', },
         { path: '#experience', title: 'Experience', },
+        { path: '#skills', title: 'Skills', },
         { path: '#projects', title: 'Projects', },
         // { path: '#certifications', title: 'Certifications'},
         // { path: '#education', title: 'Education'},
