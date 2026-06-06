@@ -14,14 +14,18 @@ const ContactForm: FC<contactformProps> = () => {
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setStatus('submitting');
-        const res = await fetch('/api/contact', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, email, subject, message, website }),
-        });
-        if (res.ok) {
-            setStatus('success');
-        } else {
+        try {
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, subject, message, website }),
+            });
+            if (res.ok) {
+                setStatus('success');
+            } else {
+                setStatus('error');
+            }
+        } catch {
             setStatus('error');
         }
     };
@@ -56,6 +60,7 @@ const ContactForm: FC<contactformProps> = () => {
                                 value={name}
                                 onChange={(e) => setName(e.target.value)}
                                 required
+                                maxLength={100}
                                 className="bg-transparent border border-white/20 rounded px-3 py-2 text-sm focus:outline-none focus:border-(--accent) focus:ring-1 focus:ring-(--accent)"
                             />
                         </div>
@@ -68,6 +73,7 @@ const ContactForm: FC<contactformProps> = () => {
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                                 required
+                                maxLength={254}
                                 className="bg-transparent border border-white/20 rounded px-3 py-2 text-sm focus:outline-none focus:border-(--accent) focus:ring-1 focus:ring-(--accent)"
                             />
                         </div>
@@ -80,6 +86,7 @@ const ContactForm: FC<contactformProps> = () => {
                                 value={subject}
                                 onChange={(e) => setSubject(e.target.value)}
                                 required
+                                maxLength={200}
                                 className="bg-transparent border border-white/20 rounded px-3 py-2 text-sm focus:outline-none focus:border-(--accent) focus:ring-1 focus:ring-(--accent)"
                             />
                         </div>
@@ -92,6 +99,7 @@ const ContactForm: FC<contactformProps> = () => {
                                 onChange={(e) => setMessage(e.target.value)}
                                 required
                                 rows={5}
+                                maxLength={5000}
                                 className="bg-transparent border border-white/20 rounded px-3 py-2 text-sm focus:outline-none focus:border-(--accent) focus:ring-1 focus:ring-(--accent) resize-none"
                             />
                         </div>
