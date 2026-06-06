@@ -4,6 +4,7 @@ import { SocialMediaCard, NavLink } from '@/app/ui';
 import githubLogo from "@/public/github.svg"
 import kaggleLogo from "@/public/kaggle.svg"
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { navlinkProps } from '../navlink/navlink.types';
 import { socialMediaProps } from '../../components/cards/socialMedia/socialmedia.types';
 
@@ -12,7 +13,8 @@ const Sidebar = () => {
     const githubPath = "https://github.com/mbstxs"
     const kagglePath = "https://www.kaggle.com/mbstxs"
 
-    const [active, setActive] = useState("");
+    const pathname = usePathname();
+    const [active, setActive] = useState(pathname === '/contact' ? '/contact' : "");
 
     useEffect(() => {
         const sections = document.querySelectorAll("section[id]");
@@ -48,7 +50,7 @@ const Sidebar = () => {
         { path: '#projects', title: 'Projects', },
         // { path: '#certifications', title: 'Certifications'},
         // { path: '#education', title: 'Education'},
-        // { path: '/contact', title: 'Contact'}
+        { path: '/contact', title: 'Contact'}
     ];
 
     const reachMeList: socialMediaProps[] = [
