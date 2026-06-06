@@ -1,4 +1,5 @@
 export * from './cards/'
+export { default as ContactForm } from './contactform'
 export { default as PLink } from './plink'
 export * from './sections'
 export { default as SkillCategory } from './skillcategory'
