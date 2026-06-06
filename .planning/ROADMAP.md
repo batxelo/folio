@@ -74,8 +74,8 @@ Plans:
 **Plans**: 3 plans
 Plans:
 
-- [ ] 03-01-PLAN.md — Install Resend SDK + build the validated POST /api/contact Route Handler (honeypot, replyTo, email delivery)
-- [ ] 03-02-PLAN.md — Uncomment the Contact sidebar nav entry and add usePathname-based active state
+- [x] 03-01-PLAN.md — Install Resend SDK + build the validated POST /api/contact Route Handler (honeypot, replyTo, email delivery)
+- [x] 03-02-PLAN.md — Uncomment the Contact sidebar nav entry and add usePathname-based active state
 - [ ] 03-03-PLAN.md — Build the ContactForm client component, wire the barrel export, and rebuild the /contact page
 
 **UI hint**: yes
@@ -89,4 +89,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Education | 1/1 | Complete    | 2026-06-04 |
 | 2. Skills | 1/1 | Complete    | 2026-06-05 |
-| 3. Contact | 0/3 | Not started | - |
+| 3. Contact | 2/3 | In Progress|  |
