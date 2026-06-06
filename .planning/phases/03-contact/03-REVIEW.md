@@ -1,63 +1,75 @@
 ---
-phase: 03
-status: has-findings
+phase: 03-contact
+reviewed: 2026-06-06T07:28:38Z
 depth: standard
-reviewed_at: 2026-06-06T00:00:00Z
-files_reviewed: 9
+files_reviewed: 6
 files_reviewed_list:
   - app/api/contact/route.ts
   - app/api/contact/__tests__/route.test.ts
-  - app/ui/layout/sidebar/index.tsx
   - app/ui/components/contactform/index.tsx
   - app/ui/components/contactform/contactform.types.ts
   - app/ui/components/index.ts
   - app/contact/page.tsx
-  - jest.config.js
-  - global.d.ts
 findings:
   critical: 3
   warning: 3
-  info: 3
-  total: 9
+  info: 2
+  total: 8
+status: issues_found
 ---
 
-# Code Review — Phase 03: contact
+# Phase 03: Code Review Report
+
+**Reviewed:** 2026-06-06T07:28:38Z
+**Depth:** standard
+**Files Reviewed:** 6
+**Status:** issues_found
 
 ## Summary
 
-The contact feature is structurally sound but ships with three critical issues that must be fixed before production: unescaped HTML in email fields (HTML injection), an unhandled `fetch` rejection that leaves the form stuck in `submitting` state on network failure, and the use of Resend's shared sandbox sender address (`onboarding@resend.dev`) which will silently fail for real users.
-
-## Findings
-
-### Critical
+The contact feature is structurally sound: honeypot spam guard, server-side presence and format validation, Resend email delivery, and a clean client-side UI with appropriate disabled/loading states. Three critical issues must be fixed before production: unescaped HTML in three of the four user-supplied email fields (HTML injection), an unhandled `fetch` rejection that permanently freezes the form in the submitting state, and the use of Resend's shared sandbox sender (`onboarding@resend.dev`) which silently drops emails for real users. Three warnings address missing try/catch coverage, unbounded payload sizes, and a per-request Resend instantiation that hides missing-key failures.
 
 ---
 
-**[CRITICAL] app/api/contact/route.ts:47,53,59,73 — HTML injection in email body (`name`, `email`, `subject`)**
+## Critical Issues
 
-Only `message` is HTML-escaped (lines 65). The `name`, `email`, `subject`, and the footer `name` interpolation on line 73 are embedded raw into the HTML email body. An attacker can inject arbitrary HTML/CSS into the email rendered in the recipient's email client. For example, `name = '<img src=x onerror=alert(1)>'` would execute in HTML-capable mail clients. While this email is sent only to the site owner, it is still an injection vulnerability in owned infrastructure.
+### CR-01: HTML Injection via Unsanitized `name`, `email`, and `subject` in Email Template
 
-Suggestion: Apply the same `.replace(/</g, '&lt;').replace(/>/g, '&gt;')` escaping (or extract a helper) to `name`, `email`, `subject`, and the footer `name` before interpolating them into the HTML template:
+**File:** `app/api/contact/route.ts:47,53,59,73`
+
+**Issue:** Only `message` is HTML-escaped (line 65: `replace(/</g, '&lt;').replace(/>/g, '&gt;')`). The `name`, `email`, and `subject` fields are interpolated raw into the HTML email body. An attacker can inject arbitrary HTML into the outbound email — for example, a `name` of `</p><img src=x onerror=alert(1)><p>` will execute in HTML-capable mail clients. `name` also appears unescaped in the footer paragraph (line 73). Additionally, the existing `message` escape misses `&`, which causes double-encoding edge cases (`&amp;lt;` instead of `&lt;`).
+
+**Fix:** Extract a reusable helper and apply it to all user fields:
 
 ```typescript
 function escapeHtml(str: string): string {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
-// then in the template:
-// ${escapeHtml(name)}, ${escapeHtml(email)}, ${escapeHtml(subject)}
-```
 
-Note: the existing escape on `message` only covers `<` and `>` and misses `&` — a `&amp;` double-encoding edge case. A complete helper should cover `&` first.
+// Before building the HTML template:
+const safeName    = escapeHtml(name);
+const safeEmail   = escapeHtml(email);
+const safeSubject = escapeHtml(subject);
+const safeMessage = escapeHtml(message);
+
+// Use safe* variables throughout the template string.
+```
 
 ---
 
-**[CRITICAL] app/ui/components/contactform/index.tsx:17-27 — Unhandled `fetch` rejection leaves form permanently stuck in `submitting`**
+### CR-02: Unhandled `fetch` Rejection Leaves Form Permanently Stuck in `submitting` State
 
-`handleSubmit` calls `await fetch(...)` without a `try/catch`. `fetch` rejects (throws a `TypeError`) on network failure, DNS error, or request abort — it does not return a non-ok Response. When this happens, the `Promise` rejection propagates unhandled, `setStatus('error')` is never called, and the form remains in the `'submitting'` state forever. The submit button stays disabled and the user has no recovery path.
+**File:** `app/ui/components/contactform/index.tsx:17-27`
 
-Suggestion: Wrap the fetch call in try/catch:
+**Issue:** `handleSubmit` calls `await fetch(...)` without a `try/catch`. `fetch` throws a `TypeError` on network failure, DNS error, or request abort — it does not return a non-ok Response in these cases. When the throw occurs, `setStatus('error')` is never called, the status remains `'submitting'` forever, the button stays disabled, and the user has no recovery path without refreshing the page.
 
-```typescript
+**Fix:**
+
+```tsx
 const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus('submitting');
@@ -80,23 +92,31 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 
 ---
 
-**[CRITICAL] app/api/contact/route.ts:23 — `onboarding@resend.dev` is Resend's shared test sender; emails will not deliver in production**
+### CR-03: `onboarding@resend.dev` Is Resend's Shared Sandbox Sender — Emails Will Not Deliver in Production
 
-`from: 'Folio Contact <onboarding@resend.dev>'` uses Resend's sandbox address. This address works only when sending to the email address registered on the Resend account, and only during testing. In a production Resend account without this special case being met, emails sent from this address are silently dropped or rejected. Real contact form submissions will disappear with no error.
+**File:** `app/api/contact/route.ts:23`
 
-Suggestion: Register a verified sender domain in Resend (e.g. `noreply@m-bastos.com`) and update the `from` field. Until the domain is verified, the current address should be treated as a known production blocker.
+**Issue:** `from: 'Folio Contact <onboarding@resend.dev>'` uses Resend's built-in sandbox address. This address functions only when the recipient is the email address registered on the Resend account, and only during development/testing. In a production Resend account without this special condition, emails from this sender are silently dropped or rejected by Resend. Real contact form submissions will disappear with no error returned to the caller.
+
+**Fix:** Register a verified sender domain in Resend (e.g. `noreply@m-bastos.com`) and update the `from` field:
+
+```typescript
+from: 'Folio Contact <noreply@m-bastos.com>',
+```
+
+Until the domain is verified in Resend, this is a known production blocker.
 
 ---
 
-### Warning
+## Warnings
 
----
+### WR-01: `req.json()` and `resend.emails.send()` Are Not Wrapped in try/catch
 
-**[WARNING] app/api/contact/route.ts:4-88 — No `try/catch` around `req.json()` or `resend.emails.send()`**
+**File:** `app/api/contact/route.ts:4-88`
 
-`await req.json()` throws a `SyntaxError` when the request body is malformed JSON. `await resend.emails.send()` can throw a network-level exception (not return an error object). Neither is wrapped in a `try/catch`. Both unhandled rejections surface as a 500 with Next.js's default error page rather than a controlled JSON response, and they expose a stack trace in development mode.
+**Issue:** `await req.json()` throws a `SyntaxError` when the request body is malformed JSON (empty body, truncated payload, wrong Content-Type). `await resend.emails.send()` can throw a network-level exception rather than returning an error object. Neither call is wrapped in try/catch. Both unhandled rejections surface as a 500 with Next.js's default error page rather than a controlled JSON response, and they may expose stack traces in development mode.
 
-Suggestion: Wrap the entire handler body in try/catch:
+**Fix:** Wrap the full handler body:
 
 ```typescript
 export async function POST(req: Request) {
@@ -108,13 +128,17 @@ export async function POST(req: Request) {
 }
 ```
 
+Alternatively, add a targeted catch around `req.json()` to return a 400 for malformed bodies and a separate catch around `resend.emails.send()` for network errors.
+
 ---
 
-**[WARNING] app/api/contact/route.ts:6,12 — No field length limits; route accepts arbitrarily large payloads**
+### WR-02: No Field Length Limits — Route Accepts Arbitrarily Large Payloads
 
-All four fields (`name`, `email`, `subject`, `message`) are validated only for presence and email format. There is no upper-bound length check. A malicious caller can POST a `message` of several megabytes, causing large heap allocations, inflating email payload size, and potentially triggering Resend API limits. The email subject line (line 26) also embeds `subject` and `name` without length capping, which can result in an extremely long email header.
+**File:** `app/api/contact/route.ts:6,12` / `app/ui/components/contactform/index.tsx:53-96`
 
-Suggestion: Add length validation after the presence check:
+**Issue:** All four fields are validated only for presence and email format. There is no upper-bound length check. A malicious caller can POST a multi-megabyte `message`, causing large heap allocations on the serverless function and potentially triggering Resend API size limits. The email subject line (line 26) also embeds `subject` and `name` without length capping, which can produce an extremely long email header. Neither the server nor the form inputs enforce any maximum.
+
+**Fix:** Add server-side length validation after the presence check:
 
 ```typescript
 if (name.length > 100 || email.length > 254 || subject.length > 200 || message.length > 5000) {
@@ -122,13 +146,24 @@ if (name.length > 100 || email.length > 254 || subject.length > 200 || message.l
 }
 ```
 
+And add `maxLength` to each form control client-side:
+
+```tsx
+<input id="name"    ... maxLength={100} />
+<input id="email"   ... maxLength={254} />
+<input id="subject" ... maxLength={200} />
+<textarea id="message" ... maxLength={5000} />
+```
+
 ---
 
-**[WARNING] app/api/contact/route.ts:5 — `Resend` client instantiated inside the handler on every request**
+### WR-03: `Resend` Client Instantiated Per Request — Missing Key Silently Passes Validation
 
-`new Resend(process.env.RESEND_API_KEY)` is called on every POST. This is inefficient and, more importantly, means that if `RESEND_API_KEY` is absent from the environment, the handler silently instantiates a client with `undefined` as the key and only fails at the `send()` call — returning a generic 500 instead of failing fast. The missing-key condition is also not tested.
+**File:** `app/api/contact/route.ts:5`
 
-Suggestion: Instantiate outside the handler and add a startup guard:
+**Issue:** `new Resend(process.env.RESEND_API_KEY)` is called on every POST request. If `RESEND_API_KEY` is absent from the environment, the client is instantiated with `undefined` as the key and the handler proceeds through all validation steps before failing at the `send()` call — returning a generic 500. There is no early check that fails fast and clearly when the key is missing. There is also no test covering the missing-key scenario.
+
+**Fix:** Instantiate outside the handler and guard at module load time:
 
 ```typescript
 const apiKey = process.env.RESEND_API_KEY;
@@ -140,34 +175,48 @@ export async function POST(req: Request) { ... }
 
 ---
 
-### Info
+## Info
+
+### IN-01: Test Suite Has No Coverage for `req.json()` Throwing (Malformed Body Path)
+
+**File:** `app/api/contact/__tests__/route.test.ts`
+
+**Issue:** The `makeRequest` helper always returns a resolved Promise, so the test suite cannot exercise the code path where `req.json()` rejects. If WR-01 is fixed with a try/catch around `req.json()`, this branch will remain untested. The error path that protects against malformed payloads should have a test.
+
+**Fix:** Add a test case where `json()` rejects:
+
+```typescript
+it('returns 400 when body is not valid JSON', async () => {
+    const req = {
+        json: () => Promise.reject(new SyntaxError('Unexpected token')),
+    } as unknown as Request;
+
+    const res = asResponse(await POST(req));
+
+    expect(res.status).toBe(400);
+    expect(mockSend).not.toHaveBeenCalled();
+});
+```
 
 ---
 
-**[INFO] app/ui/layout/sidebar/index.tsx:62 — Typo in `ariaLabel` for GitHub social card**
+### IN-02: `contactformProps` Empty Interface Requires ESLint Suppression Comment
 
-`ariaLabel: 'Gihub (opens in a new tab)'` — "Gihub" is missing the "t". This is surfaced as an `aria-label` attribute on the rendered link, which screen readers will announce incorrectly.
+**File:** `app/ui/components/contactform/contactform.types.ts:1-5`
 
-Suggestion: Change to `'GitHub (opens in a new tab)'`.
+**Issue:** The file exists to satisfy the project convention of co-locating a `.types.ts` with every component, but the interface is empty and requires an `eslint-disable-next-line @typescript-eslint/no-empty-object-type` comment to compile cleanly. The `FC<contactformProps>` annotation provides no type safety beyond plain `FC`.
 
----
+**Fix (option A — preferred):** Remove the types file and simplify the component signature to `const ContactForm: FC = () => { ... }`.
 
-**[INFO] app/api/contact/__tests__/route.test.ts — No test coverage for `req.json()` throwing (malformed body)**
+**Fix (option B — keep convention):** Replace the empty interface with a type alias that does not trigger the rule:
 
-The test suite covers honeypot, field validation, success, and Resend error, but not the case where `req.json()` throws a `SyntaxError`. If a try/catch is added to the handler (per the Warning above), this path should be tested.
-
-Suggestion: Add a test case where `makeRequest` returns a `json` function that rejects, and assert the handler returns 500 with a generic message.
-
----
-
-**[INFO] app/ui/components/contactform/contactform.types.ts:1-2 — ESLint suppress comment for empty interface is a convention smell**
-
-The `// eslint-disable-next-line @typescript-eslint/no-empty-object-type` comment is required only because the interface is empty. The project convention of requiring a `.types.ts` file for every component is sound, but for a props-less component the idiomatic solution is to not type `FC<contactformProps>` at all, or use `FC` without a type argument.
-
-Suggestion: Either remove the `FC<contactformProps>` annotation (use plain `FC` or no annotation) and delete the types file, or accept the disable comment as a known convention tradeoff. Both are valid given the project's explicit convention note in the file.
+```typescript
+// ContactForm takes no external props — all state is internal
+export type contactformProps = Record<never, never>;
+```
 
 ---
 
-## Verdict
-
-Review findings before merging. The three Critical issues (HTML injection, unhandled fetch rejection, and sandbox sender address) must be fixed before the contact form is shipped to production.
+_Reviewed: 2026-06-06T07:28:38Z_
+_Reviewer: Claude (gsd-code-reviewer)_
+_Depth: standard_
