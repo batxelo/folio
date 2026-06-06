@@ -1,11 +1,16 @@
 // TDD: RED — tests written before implementation
 // Tests for POST /api/contact route handler
 
+interface MockResponse {
+  body: unknown;
+  status: number;
+}
+
 // Mock next/server
 const mockJson = jest.fn();
 jest.mock('next/server', () => ({
   NextResponse: {
-    json: (body: unknown, init?: { status?: number }) => {
+    json: (body: unknown, init?: { status?: number }): MockResponse => {
       mockJson(body, init);
       return { body, status: init?.status ?? 200 };
     },
@@ -30,6 +35,10 @@ function makeRequest(body: Record<string, unknown>) {
   } as unknown as Request;
 }
 
+function asResponse(val: unknown): MockResponse {
+  return val as unknown as MockResponse;
+}
+
 beforeEach(() => {
   jest.clearAllMocks();
   mockSend.mockResolvedValue({ data: { id: 'test-id' }, error: null });
@@ -46,10 +55,10 @@ describe('POST /api/contact', () => {
         website: 'http://spam.com',
       });
 
-      const res = await POST(req);
+      const res = asResponse(await POST(req));
 
       expect(res.status).toBe(200);
-      expect((res as { body: { ok: boolean } }).body).toEqual({ ok: true });
+      expect(res.body).toEqual({ ok: true });
       expect(mockSend).not.toHaveBeenCalled();
     });
   });
@@ -62,10 +71,10 @@ describe('POST /api/contact', () => {
         message: 'Test message',
       });
 
-      const res = await POST(req);
+      const res = asResponse(await POST(req));
 
       expect(res.status).toBe(400);
-      expect((res as { body: { error: string } }).body).toHaveProperty('error');
+      expect(res.body as Record<string, unknown>).toHaveProperty('error');
       expect(mockSend).not.toHaveBeenCalled();
     });
 
@@ -76,7 +85,7 @@ describe('POST /api/contact', () => {
         message: 'Test message',
       });
 
-      const res = await POST(req);
+      const res = asResponse(await POST(req));
 
       expect(res.status).toBe(400);
       expect(mockSend).not.toHaveBeenCalled();
@@ -89,7 +98,7 @@ describe('POST /api/contact', () => {
         message: 'Test message',
       });
 
-      const res = await POST(req);
+      const res = asResponse(await POST(req));
 
       expect(res.status).toBe(400);
       expect(mockSend).not.toHaveBeenCalled();
@@ -102,7 +111,7 @@ describe('POST /api/contact', () => {
         subject: 'Hello',
       });
 
-      const res = await POST(req);
+      const res = asResponse(await POST(req));
 
       expect(res.status).toBe(400);
       expect(mockSend).not.toHaveBeenCalled();
@@ -116,7 +125,7 @@ describe('POST /api/contact', () => {
         message: 'Test message',
       });
 
-      const res = await POST(req);
+      const res = asResponse(await POST(req));
 
       expect(res.status).toBe(400);
       expect(mockSend).not.toHaveBeenCalled();
@@ -130,7 +139,7 @@ describe('POST /api/contact', () => {
         message: 'Test message',
       });
 
-      const res = await POST(req);
+      const res = asResponse(await POST(req));
 
       expect(res.status).toBe(400);
       expect(mockSend).not.toHaveBeenCalled();
@@ -146,10 +155,10 @@ describe('POST /api/contact', () => {
         message: 'I would like to discuss...',
       });
 
-      const res = await POST(req);
+      const res = asResponse(await POST(req));
 
       expect(res.status).toBe(200);
-      expect((res as { body: { ok: boolean } }).body).toEqual({ ok: true });
+      expect(res.body).toEqual({ ok: true });
       expect(mockSend).toHaveBeenCalledTimes(1);
     });
 
@@ -198,10 +207,10 @@ describe('POST /api/contact', () => {
         message: 'Test message',
       });
 
-      const res = await POST(req);
+      const res = asResponse(await POST(req));
 
       expect(res.status).toBe(500);
-      const body = (res as { body: { error: string } }).body;
+      const body = res.body as { error: string };
       expect(body).toHaveProperty('error');
       // Must NOT leak internal error details or recipient address
       expect(body.error).not.toContain('mail@m-bastos.com');
