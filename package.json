@@ -10,24 +10,27 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
-    "next": "^15.5.15",
+    "gray-matter": "^4.0.3",
+    "next": "^15.5.31",
+    "next-mdx-remote": "^6.0.0",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "resend": "^6.12.4"
+    "reading-time": "^1.5.0",
+    "resend": "^6.50.1"
   },
   "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/jest": "^30.0.0",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
     "eslint-config-next": "15.4.4",
-    "jest": "^30.4.2",
-    "jest-environment-jsdom": "^30.4.1",
-    "tailwindcss": "^4",
-    "ts-jest": "^29.4.11",
-    "typescript": "^5"
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "tailwindcss": "^4.3.5",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.9.3"
   }
 }
