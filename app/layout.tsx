@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
+
+const grotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,9 +24,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: {
     default: "Marcelo Bastos | Portfolio",
-    template: "%s - Marcelo Bastos"
+    template: "%s - Marcelo Bastos",
   },
-  description: "Portfolio of Marcelo Bastos, Developer and Data Scientist, based in Angola.",
+  description:
+    "Portfolio of Marcelo Bastos, Developer and Data Scientist, based in Angola.",
   openGraph: {
     title: "Marcelo Bastos",
     description: "Developer & Data Scientist",
@@ -31,8 +40,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Marcelo Bastos",
-    images: ["/og-image.png"]
-  }
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
@@ -41,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={grotesk.variable}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
